@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "nombre": "Balón de Fútbol Adidas",
+    "precio": 24.99,
+    "imagen": "IMG/balonAdidas.jpg"
+  },
+  {
+    "id": 2,
+    "nombre": "Balón de Baloncesto Spalding",
+    "precio": 29.99,
+    "imagen": "IMG/balonSpalding.jpg"
+  },
+  {
+    "id": 3,
+    "nombre": "Balón de Voleibol Mikasa",
+    "precio": 21.50,
+    "imagen": "IMG/balonMikasa.jpg"
+  },
+  {
+    "id": 4,
+    "nombre": "Balón de Rugby Gilbert",
+    "precio": 34.99,
+    "imagen": "IMG/balonGilbert.jpg"
+  },
+  {
+    "id": 5,
+    "nombre": "Balón de Fútbol Americano Wilson",
+    "precio": 27.00,
+    "imagen": "IMG/balonWilson.jpg"
+  },
+  {
+    "id": 6,
+    "nombre": "Balón de Handball Select",
+    "precio": 18.75,
+    "imagen": "IMG/balonSelect.jpg"
+  }
+]

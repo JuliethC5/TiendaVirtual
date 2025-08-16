@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="carrito-page">
+  <!-- Barra superior con titulo y botón de volver -->
+    <div class="title-bar">
+      <h1>Carrito</h1>
+      <div>
+        <a href="{{ url_for('index') }}" class="btn">
+           <i class="fas fa-arrow-left"></i>
+        </a>
+      </div>
+    </div>
+
+  <!-- Contenedor principal -->
+  <div class="container">
+    {% for p in carrito %}
+    <div class="caja">
+      <h2>{{ p.nombre }}</h2>
+      <p>${{ p.precio }}</p>
+      <img src="{{ url_for('static', filename=p.imagen)}}" alt="{{ p.nombre }}" width="100">
+      <a href="{{ url_for('eliminar_carrito', index=loop.index0) }}" class="btn-agregar-eliminar">
+        <i class="fas fa-trash"></i>
+      </a>
+      </div>
+    {% endfor %}
+  </div>
+ <!-- Pie de página -->
+   <div class="footer">
+    <p>&copy; 2025 Todos los derechos reservados</p>
+   </div>
+
+ <!-- Librerías necesarias -->
+  <script src="../static/script.js" defer></script>
+
+</body>
+</html>

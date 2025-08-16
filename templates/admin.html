@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="admin-page">
+  <!-- Barra superior con titulo -->
+  <div class="title-bar">
+    <h1>Administrar Productos</h1>
+    <div class="arriba">
+      <a href="{{ url_for('agregar') }}" class="btn">
+        <i class="fas fa-plus-circle"></i> 
+      </a>
+    </div>
+    <div>
+      <a href="{{ url_for('index') }}" class="btn">
+        <i class="fas fa-sign-out-alt"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- Contenedor principal -->
+   <div class="container">
+      {% for p in productos %}
+      <div class="caja">
+        <h2>{{ p.nombre }}</h2>
+        <p>${{ p.precio }}</p>
+        <img src="{{ url_for('static', filename=p.imagen) }}" alt="{{ p.nombre }}" width="100">
+        <a href="a{{ url_for('eliminar_producto', id=p.id) }}">Eliminar</a>
+      </div>
+      {% endfor %}
+   </div>
+
+
+ <!-- Pie de página -->
+  <div class="footer">
+    <p>&copy; 2025 Todos los derechos reservados</p>
+  </div>
+  
+ <!-- Librerías necesarias -->
+  <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda Virtual</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body class="index-page">
+  <!-- Barra superior con titulo -->
+  <div class="title-bar">
+    <h1>Catálogo de Balones</h1>
+    <div>
+      <a href="{{ url_for('carrito') }}" class="btn">
+        <i class="fas fa-shopping-cart"></i>
+      </a>
+      <a href="{{ url_for('admin') }}" class="btn">
+         <i class="fas fa-tools"></i>
+      </a>
+    </div>
+  </div>
+
+   <!-- Contenedor principal -->
+  <div class="container">
+    {% for p in productos %}
+    <div class="caja">
+      <h2>{{ p.nombre }}</h2>
+      <p>${{ p.precio }}</p>
+      <img src="{{ url_for('static', filename=p.imagen) }}" alt="{{ p.nombre }}" width="100">
+      <a href="{{ url_for('agregar_carrito', id=p.id) }}" class="btn-agregar">Agregar al carrito</a>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Pie de página -->
+   <div class="footer">
+    <p>&copy; 2025 Todos los derechos reservados</p>
+   </div>
+  
+  <!-- Librerías necesarias -->
+  <script src="../static/script.js"></script>
+</body>
+</html>
